@@ -667,7 +667,6 @@ function addMessage(role, content) {
     const actions = document.createElement("div");
     actions.className = "message-actions";
     actions.appendChild(createActionButton("copy", "Copy", () => copyToClipboard(content)));
-    actions.appendChild(createActionButton("refresh-cw", "Regenerate", () => { }));
     body.appendChild(actions);
   } else {
     const bubble = document.createElement("div");

@@ -5,6 +5,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from groq import AsyncGroq
+from functools import lru_cache
 
 
 load_dotenv()
@@ -16,9 +17,9 @@ PROFILE_PATH = BASE_DIR / "data" / "profile.json"
 PROMPT_PATH = BASE_DIR / "prompts" / "system_prompt.txt"
 
 
-MODEL_NAME = os.getenv(
-    "GROQ_MODEL",
-    "openai/gpt-oss-120b"
+CHAT_MODEL_NAME = os.getenv(
+    "GROQ_CHAT_MODEL",
+    "openai/gpt-oss-20b"
 )
 
 
@@ -73,13 +74,9 @@ PRAJWAL PROFILE
 """.strip()
 
 
+
+@lru_cache(maxsize=1)
 def get_client() -> AsyncGroq:
-    """
-    Create the Groq async client.
-
-    Raises a clear error when the API key is missing.
-    """
-
     api_key = os.getenv("GROQ_API_KEY")
 
     if not api_key:
@@ -114,11 +111,12 @@ async def generate_chat_response(
     )
 
     completion = await client.chat.completions.create(
-        model=MODEL_NAME,
+        model=CHAT_MODEL_NAME,
         messages=messages,
         temperature=0.2,
         max_completion_tokens=512,
         include_reasoning=False,
+        reasoning_effort="low",
     )
 
     response = completion.choices[0].message.content
@@ -154,12 +152,13 @@ async def stream_chat_response(
     )
 
     stream = await client.chat.completions.create(
-        model=MODEL_NAME,
+        model=CHAT_MODEL_NAME,
         messages=messages,
         temperature=0.2,
         max_completion_tokens=512,
         include_reasoning=False,
         stream=True,
+        reasoning_effort="low",
     )
 
     async for chunk in stream:

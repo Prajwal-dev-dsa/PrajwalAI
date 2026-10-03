@@ -17,9 +17,9 @@ logger = logging.getLogger(__name__)
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 
-MODEL_NAME = os.getenv(
-    "GROQ_MODEL",
-    "openai/gpt-oss-120b",
+JD_CHAT_MODEL_NAME = os.getenv(
+    "GROQ_JD_MODEL",
+    "openai/gpt-oss-120b"
 )
 
 MAX_JD_ANALYSIS_CHARS = 16000
@@ -257,7 +257,7 @@ async def extract_jd_requirements(
     ]
 
     response = await _create_structured_completion(
-        model=MODEL_NAME,
+        model=JD_CHAT_MODEL_NAME,
         messages=messages,
         temperature=0.1,
         max_completion_tokens=512,
@@ -373,7 +373,7 @@ async def compare_jd_with_profile(
     ]
 
     response = await _create_structured_completion(
-        model=MODEL_NAME,
+        model=JD_CHAT_MODEL_NAME,
         messages=messages,
         temperature=0.1,
         max_completion_tokens=1024,
