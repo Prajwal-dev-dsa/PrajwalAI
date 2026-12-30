@@ -78,6 +78,8 @@ async def chat(
         response = await generate_chat_response(
             message=payload.message,
             history=history,
+            jd_context=payload.jd_context,
+            conversation_summary=payload.conversation_summary,
         )
 
         return ChatResponse(
@@ -128,6 +130,8 @@ async def stream_chat(
                 async for chunk in stream_chat_response(
                     message=payload.message,
                     history=history,
+                    jd_context=payload.jd_context,
+                    conversation_summary=payload.conversation_summary,
                 ):
                     if chunk:
                         yield chunk

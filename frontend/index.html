@@ -3,260 +3,61 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Prajwal AI — Portfolio Assistant</title>
+    <title>Prajwal — Full-Stack &amp; AI Engineer Portfolio</title>
     <meta
       name="description"
-      content="An AI assistant built to answer questions about Prajwal's skills, projects, and engineering background."
+      content="Portfolio of Prajwal, a final-year B.Tech CSE student building full-stack web platforms, Node.js microservices, and multi-agent AI systems."
     />
-
-    <!-- Favicon / brand mark (same mark used in the wake-up screen) -->
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%236fa387'/%3E%3Cstop offset='1' stop-color='%233f7f61'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8.5' fill='url(%23g)'/%3E%3Cpath d='M11 23V9h6a4 4 0 0 1 0 8h-6' fill='none' stroke='%23f8f5ee' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='23' cy='8.5' r='1.6' fill='%23f8f5ee'/%3E%3C/svg%3E"
-    />
-    <link
-      rel="alternate icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%236fa387'/%3E%3Cstop offset='1' stop-color='%233f7f61'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8.5' fill='url(%23g)'/%3E%3Cpath d='M11 23V9h6a4 4 0 0 1 0 8h-6' fill='none' stroke='%23f8f5ee' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='23' cy='8.5' r='1.6' fill='%23f8f5ee'/%3E%3C/svg%3E"
-    />
-    <link
-      rel="apple-touch-icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%236fa387'/%3E%3Cstop offset='1' stop-color='%233f7f61'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8.5' fill='url(%23g)'/%3E%3Cpath d='M11 23V9h6a4 4 0 0 1 0 8h-6' fill='none' stroke='%23f8f5ee' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='23' cy='8.5' r='1.6' fill='%23f8f5ee'/%3E%3C/svg%3E"
-    />
-    <meta name="theme-color" content="#171614" />
-
-    <!-- Apply saved theme before first paint to avoid a flash of the wrong theme -->
+    <meta name="theme-color" content="#001219" />
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem("portfolio_ai_theme");
-          var theme = saved === "light" ? "light" : "dark";
+          var t = localStorage.getItem("prajwal_portfolio_theme");
+          var theme = t === "light" || t === "dark" ? t : "dark";
           document.documentElement.setAttribute("data-theme", theme);
+          var m = localStorage.getItem("prajwal_portfolio_motion");
+          var sysRed = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          document.documentElement.setAttribute("data-motion", m === "reduced" || sysRed ? "reduced" : "full");
+          if (theme === "light") {
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute("content", "#F4F7F8");
+          }
         } catch (e) {
           document.documentElement.setAttribute("data-theme", "dark");
         }
       })();
     </script>
-
+    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/prajwal-profile.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="/styles/tokens.css" />
+    <link rel="stylesheet" href="/styles/base.css" />
+    <link rel="stylesheet" href="/styles/layout.css" />
+    <link rel="stylesheet" href="/styles/components.css" />
   </head>
   <body>
-    <div class="app" id="app">
-      <!-- ===================== MAIN ===================== -->
-      <div class="main">
-        <header class="topbar">
-          <button
-            class="icon-btn"
-            id="newChatBtn"
-            data-tooltip="New chat"
-            aria-label="New chat"
-          >
-            <i data-lucide="plus"></i>
-          </button>
-
-          <button
-            class="icon-btn theme-toggle"
-            id="themeToggle"
-            data-tooltip="Toggle theme"
-            aria-label="Toggle light and dark theme"
-          >
-            <i data-lucide="sun" class="theme-icon theme-icon-sun"></i>
-            <i data-lucide="moon" class="theme-icon theme-icon-moon"></i>
-          </button>
-        </header>
-
-        <main class="chat-area" id="chatArea">
-          <!-- ============ WELCOME SCREEN ============ -->
-          <section class="welcome-screen" id="welcomeScreen">
-            <div class="welcome-inner">
-              <span class="welcome-mark" aria-hidden="true">
-                <i data-lucide="sparkles"></i>
-              </span>
-              <h1 class="welcome-heading">Ask me anything about Prajwal</h1>
-              <p class="welcome-sub">
-                I'm an AI assistant trained on Prajwal's background — technical
-                skills, projects, professional experience, and the way he's
-                learning and building as an engineer.
-              </p>
-
-              <div class="suggestion-grid" id="suggestionGrid">
-                <button
-                  class="suggestion-card"
-                  data-prompt="Tell me about Prajwal"
-                >
-                  <i data-lucide="user"></i>
-                  <span>Tell me about Prajwal</span>
-                </button>
-                <button
-                  class="suggestion-card"
-                  data-prompt="What technologies does Prajwal know?"
-                >
-                  <i data-lucide="code-2"></i>
-                  <span>What technologies does Prajwal know?</span>
-                </button>
-                <button
-                  class="suggestion-card"
-                  data-prompt="What projects has Prajwal built?"
-                >
-                  <i data-lucide="folder-kanban"></i>
-                  <span>What projects has Prajwal built?</span>
-                </button>
-                <button
-                  class="suggestion-card"
-                  data-prompt="What is Prajwal's experience with AI?"
-                >
-                  <i data-lucide="brain-circuit"></i>
-                  <span>What is Prajwal's experience with AI?</span>
-                </button>
-                <button
-                  class="suggestion-card"
-                  data-prompt="How strong is Prajwal's backend experience?"
-                >
-                  <i data-lucide="server"></i>
-                  <span>How strong is Prajwal's backend experience?</span>
-                </button>
-                <button
-                  class="suggestion-card"
-                  data-prompt="What cloud and deployment experience does Prajwal have?"
-                >
-                  <i data-lucide="cloud"></i>
-                  <span
-                    >What cloud and deployment experience does Prajwal
-                    have?</span
-                  >
-                </button>
+    <div id="app" class="app-shell">
+      <div id="headerRoot"></div>
+      <main id="mainContent" class="app-main" tabindex="-1">
+        <noscript>
+          <section class="section-band">
+            <div class="container">
+              <div class="card">
+                <h1 class="headline-lg">Prajwal — Full-Stack &amp; AI Engineer</h1>
+                <p class="body-md">Enable JavaScript to browse the interactive portfolio and Prajwal AI assistant.</p>
               </div>
             </div>
           </section>
-
-          <!-- ============ MESSAGES ============ -->
-          <div class="messages" id="messagesContainer" aria-live="polite"></div>
-        </main>
-
-        <!-- ===================== COMPOSER ===================== -->
-        <div class="composer-wrapper">
-          <div class="composer-inner">
-            <div class="attachment-preview" id="attachmentPreview">
-              <i data-lucide="file-text" class="attachment-icon"></i>
-              <span class="attachment-meta">
-                <span class="attachment-name" id="attachmentName"></span>
-                <span class="attachment-type" id="attachmentType"></span>
-              </span>
-              <button
-                class="icon-btn attachment-remove"
-                id="attachmentRemove"
-                data-tooltip="Remove attachment"
-                aria-label="Remove attachment"
-              >
-                <i data-lucide="x"></i>
-              </button>
-            </div>
-
-            <form class="composer" id="composerForm">
-              <button
-                type="button"
-                class="icon-btn composer-attach-btn"
-                id="attachBtn"
-                data-tooltip="Attach a file"
-                aria-label="Attach a file"
-              >
-                <i data-lucide="paperclip"></i>
-              </button>
-
-              <input
-                type="file"
-                id="fileInput"
-                accept=".pdf,.docx,.txt"
-                hidden
-              />
-
-              <textarea
-                id="messageInput"
-                class="composer-textarea"
-                placeholder="Message Prajwal AI…"
-                rows="1"
-                aria-label="Message input"
-              ></textarea>
-
-              <button
-                type="submit"
-                class="send-btn"
-                id="sendBtn"
-                data-tooltip="Send message"
-                aria-label="Send message"
-                disabled
-              >
-                <i data-lucide="arrow-up" class="send-icon"></i>
-                <i data-lucide="loader-circle" class="send-loading-icon"></i>
-              </button>
-            </form>
-
-            <p class="composer-hint">
-              Prajwal AI is a portfolio preview and can make mistakes.
-            </p>
-          </div>
-        </div>
-      </div>
+        </noscript>
+      </main>
+      <div id="footerRoot"></div>
+      <div id="overlaysRoot"></div>
     </div>
-
-    <!-- ===================== SERVER WAKE-UP SCREEN ===================== -->
-    <div
-      class="wakeup-screen"
-      id="wakeupScreen"
-      role="status"
-      aria-live="polite"
-      hidden
-    >
-      <div class="wakeup-backdrop" aria-hidden="true"></div>
-      <div class="wakeup-panel" id="wakeupPanel">
-        <span class="wakeup-mark" id="wakeupMark" aria-hidden="true">
-          <svg
-            class="brand-mark-svg"
-            viewBox="0 0 32 32"
-            xmlns="http://www.w3.org/2000/svg"
-            focusable="false"
-          >
-            <path
-              d="M11 23V9h6a4 4 0 0 1 0 8h-6"
-              fill="none"
-              stroke="var(--accent-contrast)"
-              stroke-width="3.2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-            <circle cx="23" cy="8.5" r="1.6" fill="var(--accent-contrast)" />
-          </svg>
-        </span>
-        <h2 class="wakeup-title">Prajwal AI</h2>
-
-        <p class="wakeup-subtitle">Waking up the AI backend…</p>
-
-        <p class="wakeup-message">
-          This AI backend is hosted on an on-demand server that automatically
-          pauses after a period of inactivity to save computing resources. Since
-          it hasn't been used recently, the service needs 1-2 minutes to start
-          again and establish a connection with the AI system. Once it is ready,
-          your request will continue automatically.
-        </p>
-
-        <div class="wakeup-loader" aria-hidden="true">
-          <span class="wakeup-loader-ring"></span>
-          <span class="wakeup-loader-ring-inner"></span>
-        </div>
-        <p class="wakeup-status-text" id="wakeupStatusText">Initializing…</p>
-      </div>
-    </div>
-
-    <div class="tooltip" id="customTooltip" role="tooltip"></div>
-
-    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.js"></script>
-    <script type="module" src="app.js"></script>
+    <script type="module" src="/js/app.js"></script>
   </body>
 </html>

@@ -1,4 +1,6 @@
+import asyncio
 import logging
+import time
 from io import BytesIO
 from pathlib import Path
 from typing import Annotated
@@ -30,8 +32,14 @@ from backend.parsers.txt_parser import (
 )
 
 from backend.services.jd_service import (
+    JD_OVERALL_DEADLINE_SECONDS,
+    JDConfigurationError,
+    JDProviderUnavailableError,
+    JDTimeoutError,
+    JDUpstreamError,
     compare_jd_with_profile,
     extract_jd_requirements,
+    preprocess_jd_text,
 )
 
 from backend.services.rate_limiter import (
@@ -109,36 +117,7 @@ def _validate_file_signature(
             )
 
 
-def _read_and_validate_file(
-    file: UploadFile,
-) -> tuple[str, bytes]:
-    filename = file.filename or ""
-    extension = Path(filename).suffix.lower()
-
-    if extension not in ALLOWED_EXTENSIONS:
-        raise HTTPException(
-            status_code=400,
-            detail=(
-                "Unsupported file type. "
-                "Only PDF, DOCX, and TXT files are allowed."
-            ),
-        )
-
-    # The endpoint already uses UploadFile, but reading the complete
-    # body still gives us a deterministic size check for V1.
-    import asyncio
-
-    try:
-        contents = asyncio.run(file.read())
-    except RuntimeError:
-        # `asyncio.run()` should not be used inside FastAPI's event loop.
-        # This branch exists only to make accidental reuse obvious.
-        raise HTTPException(
-            status_code=500,
-            detail="Unable to read the uploaded file.",
-        )
-
-    return extension, contents
+UPLOAD_READ_CHUNK_SIZE = 1024 * 1024  # 1 MiB bounded read chunks
 
 
 async def _read_file(
@@ -148,6 +127,7 @@ async def _read_file(
     extension = Path(filename).suffix.lower()
 
     if extension not in ALLOWED_EXTENSIONS:
+        await file.close()
         raise HTTPException(
             status_code=400,
             detail=(
@@ -156,18 +136,29 @@ async def _read_file(
             ),
         )
 
-    contents = await file.read()
+    chunks: list[bytes] = []
+    total_bytes = 0
+    try:
+        while True:
+            chunk = await file.read(UPLOAD_READ_CHUNK_SIZE)
+            if not chunk:
+                break
+            total_bytes += len(chunk)
+            if total_bytes > MAX_FILE_SIZE:
+                raise HTTPException(
+                    status_code=413,
+                    detail="File is too large. Maximum size is 10 MB.",
+                )
+            chunks.append(chunk)
+    finally:
+        await file.close()
+
+    contents = b"".join(chunks)
 
     if not contents:
         raise HTTPException(
             status_code=400,
             detail="The uploaded file is empty.",
-        )
-
-    if len(contents) > MAX_FILE_SIZE:
-        raise HTTPException(
-            status_code=413,
-            detail="File is too large. Maximum size is 10 MB.",
         )
 
     _validate_file_signature(
@@ -182,23 +173,22 @@ def _extract_text(
     contents: bytes,
     extension: str,
 ) -> str:
-    file_stream = BytesIO(contents)
-
     try:
-        if extension == ".pdf":
-            extracted_text = extract_pdf_text(
-                file_stream
-            )
+        with BytesIO(contents) as file_stream:
+            if extension == ".pdf":
+                extracted_text = extract_pdf_text(
+                    file_stream
+                )
 
-        elif extension == ".docx":
-            extracted_text = extract_docx_text(
-                file_stream
-            )
+            elif extension == ".docx":
+                extracted_text = extract_docx_text(
+                    file_stream
+                )
 
-        else:
-            extracted_text = extract_txt_text(
-                file_stream
-            )
+            else:
+                extracted_text = extract_txt_text(
+                    file_stream
+                )
 
     except Exception as error:
         logger.exception(
@@ -296,13 +286,15 @@ async def analyze_job_description(
     )
 
     try:
+        overall_deadline = time.monotonic() + JD_OVERALL_DEADLINE_SECONDS
         logger.info(
             "[JD ANALYZE] Extracting requirements for file=%s",
             filename,
         )
 
         requirements = await extract_jd_requirements(
-            extracted_text
+            extracted_text,
+            deadline=overall_deadline,
         )
 
         logger.info(
@@ -316,13 +308,28 @@ async def analyze_job_description(
         analysis = await compare_jd_with_profile(
             requirements,
             user_message=message,
+            deadline=overall_deadline,
         )
 
         logger.info(
             "[JD ANALYZE] Profile comparison successful."
         )
 
-        return analysis
+        normalized_excerpt = preprocess_jd_text(extracted_text)[:4000].strip()
+
+        return analysis.model_copy(
+            update={
+                "filename": Path(filename).name[:260] if filename else None,
+                "extracted_text": normalized_excerpt or None,
+                "requirements": requirements,
+            }
+        )
+
+    except HTTPException:
+        raise
+
+    except asyncio.CancelledError:
+        raise
 
     except ValueError as error:
         raise HTTPException(
@@ -330,7 +337,40 @@ async def analyze_job_description(
             detail=str(error),
         ) from error
 
-    except RuntimeError as error:
+    except JDTimeoutError as error:
+        logger.warning(
+            "[JD ANALYZE TIMEOUT] %s",
+            type(error).__name__,
+        )
+
+        raise HTTPException(
+            status_code=504,
+            detail="The AI analysis timed out while waiting for the provider. Please try again.",
+        ) from error
+
+    except JDProviderUnavailableError as error:
+        logger.warning(
+            "[JD ANALYZE UNAVAILABLE] %s",
+            type(error).__name__,
+        )
+
+        raise HTTPException(
+            status_code=503,
+            detail="The AI analysis service is temporarily unavailable. Please try again in a moment.",
+        ) from error
+
+    except JDUpstreamError as error:
+        logger.warning(
+            "[JD ANALYZE UPSTREAM ERROR] %s",
+            type(error).__name__,
+        )
+
+        raise HTTPException(
+            status_code=502,
+            detail="The AI service returned an unusable response. Please try again.",
+        ) from error
+
+    except (JDConfigurationError, RuntimeError) as error:
         logger.exception(
             "[JD ANALYZE ERROR] %s",
             type(error).__name__,

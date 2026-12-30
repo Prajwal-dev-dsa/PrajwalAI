@@ -1,18 +1,20 @@
 {
+  "last_updated": "2026-12-30",
   "identity": {
     "name": "Prajwal",
     "location": "Jamshedpur, Jharkhand, India",
-    "role": "Final Year B.Tech Computer Science and Engineering Student",
+    "role": "Final-Year B.Tech Computer Science and Engineering Student",
     "career_focus": [
       "Software Development",
+      "Full-Stack Development",
       "AI Engineering"
     ],
-    "professional_summary": "Final year B.Tech CSE student with hands-on experience building production-ready full-stack applications and multi-agent AI platforms using Next.js, MERN, PERN, and Node.js microservices. Built and shipped multiple full-stack and AI projects involving authentication, real-time systems, payments, microservices, RAG, and generative AI."
+    "professional_summary": "Final-year B.Tech Computer Science and Engineering student with hands-on experience building and deploying full-stack applications, backend systems, and AI-powered platforms. Experienced in developing React and Next.js interfaces, Node.js and Express.js services, microservice-based backends, real-time workflows, payment integrations, and LLM-powered applications using LangChain, LangGraph, and RAG. Completed a Full Stack Developer internship at DTechAcademy and collaborated on WarmBridge, an AWS-powered winter-relief platform built for Winter Hacks 2026."
   },
   "contact": {
     "mobile": "+918002974625",
     "email": "prajwal77dwivedi@gmail.com",
-    "linkedin": "https://www.linkedin.com/in/prajwaldwivedi",
+    "linkedin": "https://www.linkedin.com/in/prajwald01/",
     "github": "https://github.com/Prajwal-dev-dsa",
     "leetcode": "https://leetcode.com/Prajwald01"
   },
@@ -21,104 +23,40 @@
     "degree": "Bachelor of Technology in Computer Science and Engineering",
     "start_date": "September 2023",
     "expected_end_date": "August 2027",
-    "cgpa": "9.00/10.0",
-    "coursework": [
-      "Data Structures & Algorithms",
-      "Operating Systems",
-      "Database Management Systems",
-      "Object-Oriented Programming",
-      "Computer Networks"
-    ]
+    "cgpa": "9.00/10.0"
   },
   "experience": [
     {
-      "company": "QOE Technologies and Services",
-      "role": "Generative AI Engineer Intern",
-      "type": "Remote Internship",
-      "start_date": "2026-05-01",
-      "end_date": "2026-06-30",
-      "duration": "2 months",
-      "certificate_date": "2026-07-17",
-      "internship_project": "CortexAI",
-      "responsibilities": [
-        "Architected and shipped CortexAI as the core internship project — a multi-agent AI SaaS platform with 8 specialized agents.",
-        "Orchestrated specialized agents as LangGraph flows via LangChain and routed requests across multiple LLM providers including Groq, DeepSeek, and Gemini.",
-        "Designed a Node.js microservices architecture consisting of Auth, Chat, Agent, and Billing services behind a single API Gateway.",
-        "Used Upstash Redis for session caching, per-conversation memory, and per-agent rate limiting.",
-        "Built a RAG pipeline using document chunking, embeddings, and Qdrant vector search for grounded document Q&A.",
-        "Implemented credit-based billing with Razorpay and Firebase Authentication verified server-side.",
-        "Built a React/Redux frontend with a Monaco-powered coding artifact panel and live preview."
-      ],
-      "technologies_used": [
-        "React",
-        "Redux",
-        "Node.js",
-        "Express.js",
-        "MongoDB",
-        "LangChain",
-        "LangGraph",
-        "Multi-Agent Orchestration",
-        "Groq",
-        "DeepSeek",
-        "Google Gemini",
-        "OpenRouter",
-        "RAG",
-        "Qdrant",
-        "Upstash Redis",
-        "Firebase Authentication",
-        "Razorpay",
-        "Monaco Editor",
-        "Cloudinary",
-        "pdfkit",
-        "pptxgenjs",
-        "Tavily API",
-        "Pollinations.ai",
-        "Git",
-        "GitHub"
-      ]
-    },
-    {
-      "company": "QOE Technologies and Services",
+      "company": "DTechAcademy",
       "role": "Full Stack Developer Intern",
-      "type": "Remote Internship",
-      "start_date": "2025-05-20",
-      "end_date": "2025-07-20",
-      "duration": "2 months",
-      "certificate_date": "2025-07-31",
-      "internship_project": "YouTube Clone",
+      "project": "SelloraAI",
+      "type": "Internship",
+      "start_date": "2026-05-01",
+      "end_date": "2026-07-31",
+      "duration": "3 months",
       "responsibilities": [
-        "Built and maintained production features across the MERN stack.",
-        "Worked on front-end development using HTML5, CSS3, JavaScript, and React.js.",
-        "Worked on back-end development using Node.js, Express.js, and MongoDB.",
-        "Designed and implemented RESTful APIs integrated with MongoDB.",
-        "Used Git for version control and Jira for project management and sprint tracking.",
-        "As part of extended internship training, architected and shipped a full-featured YouTube-style streaming platform clone with authentication, content management, AI-powered search, and creator studio analytics."
+        "Collaborated in a two-member internship team to develop full-stack commerce and administrative modules, along with AI-powered analytics capabilities, using React.js, TypeScript, Node.js, and Express.js.",
+        "Contributed to Razorpay Checkout integration with server-side payment-signature verification, alongside order-management, payment-history, and partner-payout-tracking workflows.",
+        "Collaborated on AI-powered partner analytics using LangChain and Groq, and on an Express.js API Gateway responsible for routing requests across five independent microservices.",
+        "Containerized backend microservices with Docker, pushed images to Amazon ECR, and deployed containers on Amazon ECS. Configured the Application Load Balancer, VPC, subnets, and security groups; the backend was subsequently migrated to Render and the frontend to Vercel."
       ],
       "technologies_used": [
-        "HTML5",
-        "CSS3",
-        "JavaScript",
         "React.js",
+        "TypeScript",
         "Node.js",
         "Express.js",
-        "MongoDB",
-        "Mongoose",
-        "Git",
-        "GitHub",
-        "Jira",
-        "REST APIs",
-        "Google GenAI",
-        "Firebase Authentication",
-        "JWT",
-        "bcryptjs",
-        "Helmet",
-        "CORS",
-        "Cloudinary",
-        "Upstash Redis",
-        "Tailwind CSS",
-        "Framer Motion",
-        "Zustand",
-        "Recharts"
+        "Razorpay",
+        "LangChain",
+        "Groq",
+        "Docker",
+        "Amazon ECR",
+        "Amazon ECS",
+        "Application Load Balancer (ALB)",
+        "Amazon VPC",
+        "Subnets",
+        "Security Groups",
+        "Render",
+        "Vercel"
       ]
     }
   ],
@@ -127,7 +65,10 @@
       "name": "CortexAI",
       "category": "Multi-Agent AI SaaS Platform",
       "status": "Live",
-      "description": "A production-grade, multi-agent AI SaaS platform built with a Node.js microservices architecture, inspired by ChatGPT, Gemini, and Claude. It brings together 8 specialized AI agents under one platform, backed by Redis-powered memory, a RAG pipeline, and a credit-based billing system.",
+      "start_date": "2026-08",
+      "end_date": "2026-09",
+      "period": "August 2026 – September 2026",
+      "description": "A multi-agent AI SaaS platform built around a Node.js microservices architecture. It brings together eight specialized AI agents for chat, search, coding, image generation, PDF and presentation generation, document-based question answering, and image analysis, supported by conversation memory, retrieval-augmented generation, and credit-based billing.",
       "platform_structure": {
         "microservices": [
           "Auth",
@@ -135,10 +76,12 @@
           "Agent",
           "Billing"
         ],
-        "architecture": "4 independently deployable Node.js microservices behind a single API Gateway"
+        "architecture": "Four independently deployable Node.js microservices behind a single API Gateway."
       },
+      "agent_count": 8,
       "agents": [
-        "Chat & Search",
+        "Chat",
+        "Search",
         "Coding",
         "Image",
         "PDF",
@@ -147,26 +90,30 @@
         "Image Analyzer"
       ],
       "agent_details": {
-        "Chat & Search": [
-          "Groq",
+        "Chat": [
+          "Groq"
+        ],
+        "Search": [
           "Tavily API"
         ],
         "Coding": [
           "DeepSeek",
           "OpenRouter",
           "Monaco Editor",
-          "Live HTML/CSS/JS Preview"
+          "Live HTML/CSS/JavaScript Preview"
         ],
         "Image": [
           "LLM-refined prompts",
           "Pollinations.ai"
         ],
-        "PDF & PPT": [
-          "pdfkit",
+        "PDF": [
+          "pdfkit"
+        ],
+        "PPT": [
           "pptxgenjs"
         ],
         "PDF-RAG": [
-          "Chunking",
+          "Document chunking",
           "Embeddings",
           "Qdrant Vector Search"
         ],
@@ -176,17 +123,17 @@
       },
       "core_features": [
         "Central agent router for specialized-agent orchestration",
-        "LangChain and LangGraph based agent workflows",
-        "Multi-provider LLM routing across Groq, DeepSeek via OpenRouter, and Google Gemini",
+        "LangChain and LangGraph-based agent workflows",
+        "Multi-provider LLM routing across Groq, DeepSeek through OpenRouter, and Google Gemini",
         "Upstash Redis for conversation memory, sessions, rate limiting, and caching",
-        "RAG pipeline for grounded document Q&A",
+        "RAG pipeline for grounded document question answering",
         "Credit-based billing with Free, Go, Pro, and Enterprise tiers",
-        "Razorpay payments",
+        "Razorpay payment integration",
         "Firebase Authentication verified server-side",
-        "Cloudinary persistent file storage",
-        "Light/Dark theme toggle",
+        "Cloudinary-backed persistent file storage",
+        "Light and dark theme support",
         "Voice input",
-        "Server wakeup handling",
+        "Backend wake-up handling",
         "Coding artifact panel with live preview"
       ],
       "technologies": [
@@ -204,7 +151,7 @@
         "Multi-Agent Orchestration",
         "RAG",
         "Qdrant",
-        "Redis (Upstash)",
+        "Upstash Redis",
         "Groq",
         "DeepSeek",
         "OpenRouter",
@@ -218,7 +165,6 @@
         "pdfkit",
         "pptxgenjs"
       ],
-      "internship_context": "Built as the core project during the Generative AI Engineer internship at QOE Technologies and Services.",
       "github": "https://github.com/Prajwal-dev-dsa/CortexAi",
       "live": "https://cortex-ai-nu.vercel.app/"
     },
@@ -226,7 +172,10 @@
       "name": "Saarthi",
       "category": "Full-Stack Vehicle Booking Platform",
       "status": "Live",
-      "description": "A fully functional vehicle booking web application built with Next.js and TypeScript, covering user onboarding, partner verification, ride booking, live tracking, payments, communication, and earnings distribution.",
+      "start_date": "2026-05",
+      "end_date": "2026-06",
+      "period": "May 2026 – June 2026",
+      "description": "A full-stack vehicle-booking web application built with Next.js and TypeScript. It supports user onboarding, partner verification, ride booking, live tracking, payments, communication, and earnings distribution through dedicated User, Partner, and Admin workflows.",
       "roles": [
         "User",
         "Partner",
@@ -235,21 +184,21 @@
       "core_features": [
         "Google OAuth and manual registration with mandatory email OTP verification",
         "Nodemailer-based OTP emails",
-        "Light/Dark theme with Framer Motion animations",
+        "Light and dark themes with Framer Motion animations",
         "Admin analytics dashboard using Recharts",
-        "7-step Partner verification flow",
+        "Seven-step Partner verification flow",
         "Vehicle and document verification",
-        "Bank details and Admin review",
+        "Bank details submission and Admin review",
         "Live Video KYC",
         "Vehicle image and pricing verification",
-        "Live ride booking with real-time map search",
+        "Ride booking with real-time map search",
         "Partner matching within 10 km of pickup",
-        "Ride accept/reject flow",
+        "Ride acceptance and rejection workflow",
         "Cash and Razorpay online payments",
-        "Real-time live location tracking",
+        "Real-time live-location tracking",
         "Call and real-time chat using Socket.IO",
-        "AI-powered smart chat suggestions using Gemini API",
-        "Two-stage Pickup and Drop OTP verification",
+        "AI-powered chat suggestions using Gemini API",
+        "Two-stage pickup and drop OTP verification",
         "80% Partner / 20% Admin earnings split"
       ],
       "technologies": [
@@ -278,15 +227,15 @@
       "name": "Zestro",
       "category": "Full-Stack Grocery Delivery Platform",
       "status": "Live",
-      "description": "A fully functional grocery delivery web application built with Next.js and TypeScript, inspired by the operational flow of quick-commerce platforms such as Blinkit and Instamart.",
+      "description": "A full-stack grocery-delivery web application built with Next.js and TypeScript, inspired by the operational workflows of quick-commerce platforms. It brings together customer ordering, administration, delivery coordination, real-time updates, and AI-assisted interactions.",
       "roles": [
         "User",
         "Admin",
         "Delivery Partner"
       ],
       "core_features": [
-        "Complete grocery ordering lifecycle",
-        "Category-based browsing",
+        "Complete grocery-ordering lifecycle",
+        "Category-based product browsing",
         "Cart management",
         "Location-based address auto-fill",
         "Cash on Delivery and Stripe payments",
@@ -321,7 +270,7 @@
       "name": "AI Virtual Assistant",
       "category": "Personalized AI-Powered Productivity Tool",
       "status": "Live",
-      "description": "A personalized AI-powered virtual assistant that combines general AI queries with practical productivity features such as opening frequently used applications through voice or text commands.",
+      "description": "A personalized AI-powered virtual assistant that combines general AI query handling with productivity features such as opening frequently used applications through voice or text commands.",
       "core_features": [
         "AI-powered general query handling",
         "Voice and text commands",
@@ -349,7 +298,7 @@
       "name": "YouTube Clone",
       "category": "Full-Stack MERN Video Platform",
       "status": "Live",
-      "description": "A fully functional YouTube-like video platform built from scratch with a focus on real-world workflows, clean architecture, and production-level system design.",
+      "description": "A full-stack YouTube-style video platform built from scratch, covering authentication, channel management, video and community content, subscriptions, creator tools, analytics, and AI-assisted discovery.",
       "core_features": [
         "Email and Google OAuth authentication",
         "Channel creation and customization",
@@ -361,7 +310,7 @@
         "YouTube Studio content management",
         "Analytics and revenue insights",
         "AI-powered search",
-        "Text, Voice, and category-based search filtering",
+        "Text, voice, and category-based search filtering",
         "Responsive desktop, tablet, and mobile UI"
       ],
       "technologies": [
@@ -383,7 +332,6 @@
         "Recharts",
         "Firebase Authentication"
       ],
-      "internship_context": "Built as the project during the Full Stack Developer internship at QOE Technologies and Services.",
       "github": "https://github.com/Prajwal-dev-dsa/YouTube",
       "live": "https://youtube-rdi0.onrender.com/"
     },
@@ -391,7 +339,7 @@
       "name": "PixelShop",
       "category": "Full-Stack CRUD Shopping Application",
       "status": "Live",
-      "description": "A fully functional product management application built with the PERN stack, focused on CRUD operations and secure, responsive application behavior.",
+      "description": "A product-management application built with the PERN stack, focused on CRUD workflows, responsive UI, and secure application behaviour.",
       "core_features": [
         "Add products",
         "View products",
@@ -418,11 +366,11 @@
       "name": "QuickNotes",
       "category": "Fast and Minimal Note-Taking Web App",
       "status": "Live",
-      "description": "A web application designed for quick and convenient note-taking, focused on a clean, intuitive user interface and smooth user experience.",
+      "description": "A web application for quick and convenient note-taking, focused on a clean, intuitive interface and a smooth user experience.",
       "core_features": [
         "Quick note-taking workflow",
         "Responsive interface",
-        "Rate limiting to prevent server overload"
+        "Rate limiting to help prevent server overload"
       ],
       "technologies": [
         "Node.js",
@@ -438,140 +386,239 @@
       "live": "https://quick-notes-mern.onrender.com/"
     }
   ],
+  "hackathons": [
+    {
+      "name": "WeMakeDevs × AWS Winter Hacks 2026",
+      "event_series": "Bharat Builds Tour",
+      "organizer": "WeMakeDevs",
+      "start_date": "2026-12-17",
+      "end_date": "2026-12-20",
+      "participation_status": "Participant",
+      "recognition": "Certificate of Participation",
+      "team": [
+        "Prajwal",
+        "Avinash Kumar Sharma"
+      ],
+      "team_size": 2,
+      "project": {
+        "name": "WarmBridge",
+        "category": "AWS-Powered Winter-Relief and Blanket-Donation Coordination Platform",
+        "description": "An India-focused winter-relief platform that connects donors, NGOs, collection centres, shelters, and volunteers through a traceable blanket-donation workflow—from donor pledges and physical inspection to verified inventory, NGO allocation, volunteer delivery, and shelter-issued OTP confirmation.",
+        "team_contribution": [
+          "Collaborated with a two-person team across ideation, product decisions, workflow design, implementation guidance, testing, debugging, and deployment.",
+          "Contributed across the Next.js frontend and Node.js/Express backend to six role-based experiences for Donors, NGO Admins, Centre Managers, Shelter Managers, Volunteers, and Super Admins, including authentication and authorization, donation workflows, inventory tracking, shelter requests, and volunteer coordination.",
+          "Collaborated on serverless backend workflows using AWS Lambda, API Gateway, DynamoDB, Cognito, S3, and DynamoDB Streams, along with WebSocket-based real-time notifications and OTP-verified delivery handovers.",
+          "Worked on the monetary-contribution checkout demonstration using Razorpay Test Mode; the project does not represent live fundraising or live payment collection."
+        ],
+        "roles": [
+          "Donor",
+          "NGO Admin",
+          "Centre Manager",
+          "Shelter Manager",
+          "Volunteer",
+          "Super Admin"
+        ],
+        "core_features": [
+          "Blanket donation pledges to eligible collection centres",
+          "Physical inspection of received blankets by collection centres",
+          "Verified inventory based on accepted physical quantities rather than unfulfilled pledges",
+          "Shelter demand and blanket requests",
+          "NGO-managed inventory allocation to shelter requests",
+          "Volunteer assignment and pickup/delivery coordination",
+          "Shelter-issued six-digit OTP verification for final delivery handover",
+          "Nearby eligible collection-centre discovery for physical donations",
+          "Role-specific real-time notifications and notification inbox",
+          "Consent-based and scoped volunteer location updates",
+          "Interactive maps and address search",
+          "Razorpay Test Mode checkout demonstration for monetary contributions",
+          "Role-aware profiles and server-side authorization boundaries"
+        ],
+        "architecture": "Independently deployed Next.js frontend on Vercel with a TypeScript/Express API running on AWS Lambda. AWS services include API Gateway HTTP and WebSocket APIs, DynamoDB, DynamoDB Streams, Cognito, and S3, with event-driven notification processing.",
+        "technologies": [
+          "Next.js 16",
+          "React",
+          "TypeScript",
+          "Node.js",
+          "Express.js",
+          "AWS Lambda",
+          "Amazon API Gateway",
+          "Amazon DynamoDB",
+          "Amazon Cognito",
+          "Amazon S3",
+          "DynamoDB Streams",
+          "API Gateway WebSocket API",
+          "AWS SAM",
+          "Razorpay Test Mode",
+          "MapLibre",
+          "OpenFreeMap",
+          "Amazon Location Places V2",
+          "Vercel"
+        ],
+        "implementation_status": "Code-frozen hackathon build. The AWS backend is deployed and health-checked, and the frontend is deployed on Vercel. Live GPS updates depend on network connectivity.",
+        "important_scope_note": "Razorpay operates in Test Mode, not live fundraising. A pledge is not counted as inventory until a collection centre physically inspects and accepts the blankets; final delivery is confirmed by a shelter-issued OTP.",
+        "github": "https://github.com/Avinash-tech07/WarmBridge",
+        "live": "https://warmbridge-weld.vercel.app/",
+        "demo_video": "https://youtu.be/X7OZAQrr9fU"
+      }
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Certificate of Participation in Winter Hacks",
+      "issuer": "WeMakeDevs",
+      "issued_date": "December 2026",
+      "credential_id": "7HD85-GFYZH",
+      "related_hackathon": "WeMakeDevs × AWS Winter Hacks 2026",
+      "verification_url": "https://www.wemakedevs.org/certificates/7HD85GFYZH"
+    },
+    {
+      "name": "Introduction to Generative AI",
+      "issuer": "Simplilearn",
+      "issued_date": "July 2026",
+      "credential_id": "10537831",
+      "verification_url": "https://www.simplilearn.com/skillup-certificate-landing?token=eyJjb3Vyc2VfaWQiOiIzODA3IiwiY2VydGlmaWNhdGVfdXJsIjoiaHR0cHM6XC9cL2NlcnRpZmljYXRlcy5zaW1wbGljZG4ubmV0XC9zaGFyZVwvMTA1Mzc4MzFfMTA4NjczNjBfMTc4NTQzOTEyMzUxMy5wbmciLCJ1c2VybmFtZSI6IlByYWp3YWwifQ%3D%3D&utm_source=shared-certificate&utm_medium=lms&utm_campaign=shared-certificate-promotion&referrer=https%3A%2F%2Flms.simplilearn.com%2Fcourses%2F6750%2FIntroduction-to-Generative-AI%2Fcertificate%2Fdownload-skillup&%24web_only=true&_branch_match_id=1611457955940563345&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXL87MLcjJ1EssKNDLyczL1k%2FVL60KNQ1wNnVJNk2yrytKTUstKsrMS49PKsovL04tsvXJzMtOTfHMAwAt36o%2FQQAAAA%3D%3D"
+    },
+    {
+      "name": "Tata - GenAI Powered Data Analytics Job Simulation",
+      "issuer": "Forage",
+      "issued_date": "July 2026",
+      "credential_id": "6a6b00f6ceef2f057ed7b73a",
+      "verification_url": "https://www.theforage.com/completion-certificates/ifobHAoMjQs9s6bKS/gMTdCXwDdLYoXZ3wG_ifobHAoMjQs9s6bKS_6a69d144059525465924071a_1785398156320_completion_certificate.pdf"
+    },
+    {
+      "name": "AI For Beginners",
+      "issuer": "HP LIFE",
+      "issued_date": "August 2025",
+      "credential_id": "449528e7-1e6b-4641-b183-b19d58b666a7",
+      "verification_url": "https://www.life-global.org/certificate/449528e7-1e6b-4641-b183-b19d58b666a7"
+    }
+  ],
   "technical_skills": {
-    "languages": [
+    "programming_languages": [
+      "C",
       "C++",
       "JavaScript",
       "TypeScript",
-      "SQL"
+      "SQL",
+      "Python"
     ],
-    "frontend": [
+    "frontend_development": [
       "HTML5",
       "CSS3",
       "Tailwind CSS",
-      "Bootstrap",
+      "JavaScript",
+      "TypeScript",
       "React.js",
       "Redux",
-      "Redux Toolkit",
       "Next.js"
     ],
-    "backend": [
+    "backend_development": [
       "Node.js",
       "Express.js",
       "REST APIs",
-      "WebSocket",
+      "WebSockets",
       "Socket.IO",
       "Microservices Architecture",
       "API Gateway"
     ],
-    "databases_and_orm": [
+    "databases": [
       "MongoDB",
       "Mongoose",
+      "SQL",
       "PostgreSQL",
       "Prisma",
-      "Supabase",
-      "NeonDB"
+      "DynamoDB",
+      "Upstash Redis",
+      "Qdrant"
     ],
-    "ai_and_llm": [
+    "ai_engineering": [
       "LangChain",
       "LangGraph",
       "Multi-Agent Orchestration",
       "RAG",
-      "Qdrant",
+      "Gemini API",
       "Groq",
       "DeepSeek",
-      "OpenRouter",
-      "Google Gemini API",
-      "Google GenAI"
+      "OpenRouter"
     ],
-    "authentication_and_security": [
-      "JWT",
-      "bcrypt",
-      "bcryptjs",
+    "cloud_and_deployment": [
+      "AWS Lambda",
+      "AWS API Gateway",
+      "Amazon S3",
+      "Amazon DynamoDB",
+      "Amazon Cognito",
+      "Amazon ECR",
+      "Amazon ECS",
+      "Application Load Balancer (ALB)",
+      "Amazon VPC",
+      "AWS Subnets",
+      "AWS Security Groups",
+      "Firebase",
+      "Supabase",
+      "Vercel",
+      "Render"
+    ],
+    "tools_and_platforms": [
       "Firebase Authentication",
-      "NextAuth",
-      "Google OAuth",
-      "Helmet",
-      "CORS"
-    ],
-    "payments_and_storage": [
-      "Razorpay",
-      "Stripe",
-      "Cloudinary"
-    ],
-    "real_time_and_maps": [
-      "Socket.IO",
-      "ZegoCloud",
-      "WebRTC",
-      "Leaflet"
-    ],
-    "development_and_productivity_tools": [
+      "JWT",
+      "OAuth",
       "Git",
       "GitHub",
       "Postman",
-      "Jira",
+      "Docker",
+      "Cloudinary",
+      "Nodemailer",
       "Recharts",
       "Monaco Editor",
-      "Upstash Redis",
-      "Arcjet",
-      "Nodemailer",
-      "DaisyUI",
-      "Framer Motion",
-      "Lucide React"
-    ],
-    "code_editors": [
-      "Windsurf (Devin)",
-      "VS Code"
+      "Razorpay"
     ]
   },
   "achievements": [
     {
       "title": "600+ DSA Problems Solved",
-      "details": "Solved 600+ Data Structures & Algorithms problems across LeetCode, GeeksforGeeks, and Coding Ninjas, including 330+ problems on LeetCode."
+      "details": "Solved 600+ Data Structures and Algorithms problems across LeetCode and GeeksforGeeks."
     },
     {
       "title": "Top 5 Problem Solvers at Netaji Subhas University",
-      "details": "Ranked among the Top 5 problem solvers at Netaji Subhas University on GeeksforGeeks based on overall DSA coding score."
+      "details": "Ranked among the Top 5 problem solvers at Netaji Subhas University on GeeksforGeeks, based on overall DSA coding score."
     },
     {
       "title": "1st Prize — College Debugging Competition",
       "details": "Won 1st Prize in a college-level Debugging Competition."
     }
   ],
-  "current_focus": [
-    "Mastering Data Structures & Algorithms in C++ for problem-solving and interview preparation",
-    "Continuing to build and ship full-stack applications",
-    "Continuing to build and ship AI-powered applications"
-  ],
-  "future_learning": [
-    "Docker",
-    "System Design",
-    "CI/CD Pipelines",
-    "AWS"
-  ],
   "professional_preferences": {
     "target_roles": [
       "Software Development Engineer (SDE)",
+      "Full-Stack Development",
       "AI Engineering"
     ],
     "working_interests": [
+      "Software Development",
       "Full-Stack Development",
       "Backend Engineering",
       "AI Engineering",
       "LLM Applications",
       "Distributed and Microservices Systems"
-    ]
+    ],
+    "opportunity_preference": "Actively seeking internship and full-time opportunities in Software Development, Full-Stack Development, and AI Engineering."
   },
   "knowledge_policy": {
-    "source_of_truth": "This profile is the authoritative source for factual claims about Prajwal.",
+    "source_of_truth": "This profile is the authoritative source for factual claims about Prajwal. Project-specific technical details are recorded under each project; internship experience is recorded separately under experience.",
     "rules": [
-      "Never invent companies, internships, employment, clients, technologies, certifications, achievements, project features, responsibilities, or experience.",
-      "Clearly distinguish professional experience from project experience.",
-      "Do not describe a technology as professional experience unless it is documented under an internship or other professional experience.",
-      "Do not describe a current or future learning item as established expertise.",
-      "Use project-specific technology lists when explaining how a technology was actually used.",
+      "Never invent companies, internships, employment, clients, technologies, certifications, achievements, project features, responsibilities, project metrics, or experience.",
+      "Prajwal has one documented internship in this profile: Full Stack Developer Intern at DTechAcademy from 1 May 2026 to 31 July 2026 (3 months). Do not add or infer any other internship or full-time employment.",
+      "Clearly distinguish internship experience, personal projects, and hackathon collaboration.",
+      "Do not describe CortexAI or the YouTube Clone as internship projects or attribute them to DTechAcademy.",
+      "WarmBridge is documented as a collaborative Winter Hacks 2026 project; do not imply that Prajwal built it alone.",
+      "Do not describe hackathon participation as winning, finalist status, or receiving an award unless separately documented.",
+      "Use project-specific technology lists when explaining how a technology was used.",
+      "Do not infer that a technology listed in a project was part of internship experience unless the experience entry explicitly documents it.",
+      "Razorpay in WarmBridge is in Test Mode and must never be described as live fundraising or live payment collection.",
+      "A WarmBridge blanket pledge is not verified inventory until physically inspected and accepted by a collection centre; final delivery handover is confirmed through a shelter-issued OTP.",
       "When information is not documented, explicitly state that it is not currently documented.",
-      "When discussing a project, include its GitHub and live links when relevant so the recruiter can verify the work."
+      "When discussing a project, include its GitHub and live links when relevant so the work can be verified.",
+      "Do not expose private or internal fields in public frontend responses unless they are explicitly approved for public display."
     ]
   }
 }

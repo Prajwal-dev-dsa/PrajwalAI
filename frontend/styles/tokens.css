@@ -1,0 +1,217 @@
+/* ==========================================================================
+   Prajwal Portfolio & Prajwal AI — Design Tokens (Dark Default + Light Theme)
+   ========================================================================== */
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Core 10-Color Palette */
+  --ocean-deep: #001219;
+  --teal-deep: #005F73;
+  --teal-main: #0A9396;
+  --mint-accent: #94D2BD;
+  --sand-warm: #E9D8A6;
+  --gold-accent: #EE9B00;
+  --orange-burnt: #CA6702;
+  --orange-deep: #BB3E03;
+  --rust-red: #AE2012;
+  --crimson-deep: #9B2226;
+
+  /* Semantic Surfaces */
+  --surface: #001219;
+  --surface-dim: #000B0F;
+  --surface-tinted: rgba(10, 30, 37, 0.52);
+  --surface-container-low: #0A1E25;
+  --surface-container: #001F27;
+  --surface-container-high: #003642;
+  --surface-container-highest: #005F73;
+
+  /* Chrome & Overlays */
+  --header-bg: rgba(0, 18, 25, 0.92);
+  --header-bg-scrolled: rgba(0, 11, 15, 0.97);
+  --backdrop-bg: rgba(0, 11, 15, 0.72);
+  --modal-backdrop-bg: rgba(0, 11, 15, 0.86);
+  --grid-line: rgba(32, 51, 59, 0.36);
+  --ambient-glow-1: rgba(10, 147, 150, 0.14);
+  --ambient-glow-2: rgba(238, 155, 0, 0.08);
+  --nav-active-bg: rgba(0, 95, 115, 0.6);
+  --nav-active-border: rgba(148, 210, 189, 0.35);
+
+  /* Semantic Text */
+  --on-surface: #E9F2F6;
+  --on-surface-variant: #B5CAD3;
+  --on-surface-muted: #9AAEB8;
+
+  /* Brand & Accents */
+  --primary: #0A9396;
+  --on-primary: #001219;
+  --primary-container: #005F73;
+  --on-primary-container: #DBF5FF;
+  --primary-bright: #94D2BD;
+  --on-primary-bright: #001219;
+
+  --secondary: #003642;
+  --on-secondary: #E9F2F6;
+
+  --tertiary: #EE9B00;
+  --on-tertiary: #001219;
+  --tertiary-container: #2A1800;
+  --on-tertiary-container: #E9D8A6;
+
+  /* Borders & States */
+  --outline: #364A52;
+  --outline-variant: #20333B;
+  --outline-hover: rgba(148, 210, 189, 0.55);
+  --success: #94D2BD;
+  --warning: #EE9B00;
+  --error: #AE2012;
+  --on-error: #FFEDEA;
+  --error-border: rgba(174, 32, 18, 0.6);
+
+  /* Diagram & Interactive Node Surfaces */
+  --arch-teal-bg: rgba(0, 95, 115, 0.42);
+  --arch-teal-border: rgba(148, 210, 189, 0.42);
+  --arch-warm-selected-bg: rgba(68, 41, 0, 0.92);
+  --svg-node-bg: #0A1E25;
+  --svg-node-teal-bg: #005F73;
+  --svg-node-warm-bg: #2A1800;
+  --svg-node-stroke: #364A52;
+  --svg-text-primary: #E9F2F6;
+  --svg-text-tag: #94D2BD;
+  --svg-text-teal-tag: #DBF5FF;
+  --svg-text-warm: #E9D8A6;
+
+  /* Shadows */
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.22);
+  --shadow-card-hover: 0 12px 28px rgba(0, 0, 0, 0.36);
+  --shadow-dialog: 0 24px 60px rgba(0, 0, 0, 0.65);
+  --shadow-launcher: 0 10px 28px rgba(0, 0, 0, 0.45);
+
+  /* Typography */
+  --font-display: "Syne", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* Type Scale */
+  --text-display-lg: clamp(2rem, 4.2vw, 3.5rem);
+  --text-display-md: clamp(1.75rem, 3.2vw, 2.625rem);
+  --text-headline-lg: clamp(1.5rem, 2.4vw, 2.125rem);
+  --text-headline-md: 1.5rem;
+  --text-title-lg: 1.25rem;
+  --text-title-md: 1rem;
+  --text-body-lg: 1.125rem;
+  --text-body-md: 1rem;
+  --text-body-sm: 0.875rem;
+  --text-label-lg: 0.875rem;
+  --text-label-md: 0.75rem;
+  --text-mono-md: 0.875rem;
+  --text-mono-sm: 0.75rem;
+
+  /* Spacing */
+  --gutter-xs: 4px;
+  --gutter-sm: 8px;
+  --gutter-md: 16px;
+  --gutter-lg: 24px;
+  --gutter-xl: 32px;
+  --section-sm: 48px;
+  --section-md: 64px;
+  --section-lg: 96px;
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --duration-state: 160ms;
+  --duration-enter: 340ms;
+  --duration-route: 220ms;
+  --duration-theme: 240ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --header-height: 64px;
+}
+
+/* ==========================================================================
+   Light Theme — Editorial Blueprint Paper & Deep Ocean Ink
+   ========================================================================== */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --sand-warm: #8F4A00;
+  --gold-accent: #B85C00;
+
+  /* Semantic Surfaces */
+  --surface: #F4F7F8;
+  --surface-dim: #E7EFF2;
+  --surface-tinted: rgba(226, 237, 241, 0.72);
+  --surface-container-low: #FFFFFF;
+  --surface-container: #FAFDFE;
+  --surface-container-high: #DFECEF;
+  --surface-container-highest: #C6DFE5;
+
+  /* Chrome & Overlays */
+  --header-bg: rgba(244, 247, 248, 0.92);
+  --header-bg-scrolled: rgba(255, 255, 255, 0.96);
+  --backdrop-bg: rgba(0, 24, 33, 0.42);
+  --modal-backdrop-bg: rgba(0, 24, 33, 0.56);
+  --grid-line: rgba(0, 95, 115, 0.08);
+  --ambient-glow-1: rgba(10, 147, 150, 0.1);
+  --ambient-glow-2: rgba(184, 92, 0, 0.07);
+  --nav-active-bg: #D4ECEE;
+  --nav-active-border: rgba(0, 95, 115, 0.35);
+
+  /* Semantic Text (WCAG AA+ on light paper) */
+  --on-surface: #001821;
+  --on-surface-variant: #25414B;
+  --on-surface-muted: #49646F;
+
+  /* Brand & Accents */
+  --primary: #006B70;
+  --on-primary: #FFFFFF;
+  --primary-container: #D4ECEE;
+  --on-primary-container: #003842;
+  --primary-bright: #005F73;
+  --on-primary-bright: #FFFFFF;
+
+  --secondary: #DFEAEE;
+  --on-secondary: #001821;
+
+  --tertiary: #B35600;
+  --on-tertiary: #FFFFFF;
+  --tertiary-container: #FFF2DC;
+  --on-tertiary-container: #5C2E00;
+
+  /* Borders & States */
+  --outline: #99B2BC;
+  --outline-variant: #C9D9E0;
+  --outline-hover: rgba(0, 95, 115, 0.55);
+  --success: #006B70;
+  --warning: #B35600;
+  --error: #A61C10;
+  --on-error: #FFFFFF;
+  --error-border: rgba(166, 28, 16, 0.45);
+
+  /* Diagram & Interactive Node Surfaces */
+  --arch-teal-bg: #E2F2F3;
+  --arch-teal-border: rgba(0, 95, 115, 0.45);
+  --arch-warm-selected-bg: #FFE7BF;
+  --svg-node-bg: #FFFFFF;
+  --svg-node-teal-bg: #D4ECEE;
+  --svg-node-warm-bg: #FFF2DC;
+  --svg-node-stroke: #99B2BC;
+  --svg-text-primary: #001821;
+  --svg-text-tag: #005F73;
+  --svg-text-teal-tag: #003842;
+  --svg-text-warm: #7A3D00;
+
+  /* Shadows */
+  --shadow-card: 0 2px 10px rgba(0, 24, 33, 0.06);
+  --shadow-card-hover: 0 12px 26px rgba(0, 24, 33, 0.12);
+  --shadow-dialog: 0 24px 60px rgba(0, 24, 33, 0.22);
+  --shadow-launcher: 0 10px 26px rgba(0, 24, 33, 0.18);
+}

@@ -1,0 +1,297 @@
+/* ==========================================================================
+   Base Styles, Typography, Editorial Grid & Accessibility
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 16px);
+  overflow-x: clip;
+  background-color: var(--surface);
+  color: var(--on-surface);
+}
+
+section[id] {
+  scroll-margin-top: calc(var(--header-height) + 16px);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background-color: var(--surface);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--text-body-md);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--primary);
+  color: var(--on-primary);
+}
+
+h1, h2, h3, h4, p, ul, ol {
+  margin-top: 0;
+}
+
+ul, ol {
+  padding-left: 1.25rem;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Keyboard focus visibility */
+:focus-visible {
+  outline: 2px solid var(--primary-bright);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 16px;
+  top: 16px;
+}
+
+/* Typography helpers */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.font-headline {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.font-title {
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-primary-bright {
+  color: var(--primary-bright);
+}
+
+.text-sand-warm {
+  color: var(--sand-warm);
+}
+
+.text-tertiary {
+  color: var(--tertiary);
+}
+
+.text-muted {
+  color: var(--on-surface-muted);
+}
+
+.text-variant {
+  color: var(--on-surface-variant);
+}
+
+/* Editorial Blueprint Grid + Subtle Ambient Motion */
+.editorial-grid {
+  position: relative;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.section-band--hero.editorial-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 24%, var(--ambient-glow-1), transparent 46%),
+    radial-gradient(circle at 82% 72%, var(--ambient-glow-2), transparent 48%);
+  opacity: 0.85;
+  animation: ambientShift 14s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+.section-band--hero.editorial-grid > .container {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes ambientShift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(12px, -8px, 0) scale(1.03);
+    opacity: 1;
+  }
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes routeFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.route-enter {
+  animation: routeFadeIn var(--duration-route) var(--ease-out-expo) both;
+}
+
+.svg-flow {
+  stroke-dasharray: 6 6;
+  animation: dashFlow 2.2s linear infinite;
+}
+
+.svg-pulse-node {
+  animation: pulseRing 2.8s cubic-bezier(0.2, 0, 0, 1) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Coordinated Theme Switching Transitions (never transition: all) */
+html.theme-transitioning body,
+html.theme-transitioning .site-header,
+html.theme-transitioning .site-footer,
+html.theme-transitioning .section-band,
+html.theme-transitioning .card,
+html.theme-transitioning .eco-box,
+html.theme-transitioning .panel-dim,
+html.theme-transitioning .stat-tile,
+html.theme-transitioning .chip,
+html.theme-transitioning .btn,
+html.theme-transitioning .arch-canvas,
+html.theme-transitioning .arch-node,
+html.theme-transitioning .arch-inspector,
+html.theme-transitioning .assistant-drawer,
+html.theme-transitioning .cmd-dialog {
+  transition:
+    background-color var(--duration-theme) var(--ease-standard),
+    color var(--duration-theme) var(--ease-standard),
+    border-color var(--duration-theme) var(--ease-standard),
+    box-shadow var(--duration-theme) var(--ease-standard);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Pause offscreen or hidden-tab continuous animations */
+html[data-tab-hidden="true"] .svg-flow,
+html[data-tab-hidden="true"] .svg-pulse-node,
+html[data-tab-hidden="true"] .section-band--hero.editorial-grid::before,
+html[data-tab-hidden="true"] .status-dot::after,
+html[data-tab-hidden="true"] .arch-connector-dot,
+html[data-tab-hidden="true"] .pipeline-flow-dot,
+[data-offscreen="true"] .svg-flow,
+[data-offscreen="true"] .svg-pulse-node,
+[data-offscreen="true"] .arch-connector-dot,
+[data-offscreen="true"] .pipeline-flow-dot {
+  animation-play-state: paused !important;
+}
+
+/* Explicit User Motion Reduction OR OS Reduced Motion */
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-motion="reduced"] .svg-flow,
+html[data-motion="reduced"] .svg-pulse-node,
+html[data-motion="reduced"] .section-band--hero.editorial-grid::before {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .svg-flow,
+  .svg-pulse-node,
+  .section-band--hero.editorial-grid::before {
+    animation: none !important;
+  }
+}

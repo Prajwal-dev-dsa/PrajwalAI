@@ -17,9 +17,10 @@ ALLOWED_ORIGINS = [
 ]
 
 if CLIENT_URL:
-    ALLOWED_ORIGINS.append(
-        CLIENT_URL.rstrip("/")
-    )
+    for origin in CLIENT_URL.split(","):
+        clean_origin = origin.strip().rstrip("/")
+        if clean_origin and clean_origin != "*" and clean_origin not in ALLOWED_ORIGINS:
+            ALLOWED_ORIGINS.append(clean_origin)
 
 
 app = FastAPI(

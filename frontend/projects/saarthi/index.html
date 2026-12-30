@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saarthi — Project Details | Prajwal Portfolio</title>
+    <meta name="description" content="Saarthi: Full-Stack Vehicle Booking Platform built with Next.js, TypeScript, PostgreSQL, Prisma, and Socket.IO." />
+    <meta name="theme-color" content="#001219" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("prajwal_portfolio_theme");
+          var theme = t === "light" || t === "dark" ? t : "dark";
+          document.documentElement.setAttribute("data-theme", theme);
+          var m = localStorage.getItem("prajwal_portfolio_motion");
+          var sysRed = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          document.documentElement.setAttribute("data-motion", m === "reduced" || sysRed ? "reduced" : "full");
+          if (theme === "light") {
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute("content", "#F4F7F8");
+          }
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
+    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/prajwal-profile.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles/tokens.css" />
+    <link rel="stylesheet" href="/styles/base.css" />
+    <link rel="stylesheet" href="/styles/layout.css" />
+    <link rel="stylesheet" href="/styles/components.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <div id="headerRoot"></div>
+      <main id="mainContent" class="app-main" tabindex="-1"></main>
+      <div id="footerRoot"></div>
+      <div id="overlaysRoot"></div>
+    </div>
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>

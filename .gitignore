@@ -1,26 +1,73 @@
 # Python
 __pycache__/
 *.py[cod]
+*$py.class
 
-# Virtual environment
+# Virtual environments
 .venv/
+venv/
+env/
 
-# Environment variables
+# Environment variables and secrets
 .env
 .env.*
+!.env.example
+*.pem
+*.key
 
-# IDE
+# IDE and editor settings
 .vscode/
 .idea/
+.history/
 
 # OS files
 .DS_Store
 Thumbs.db
+desktop.ini
 
 # Logs
 *.log
+logs/
 
-# Testing / tooling caches
+# Testing and tooling caches
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.hypothesis/
+
+# Build and distribution artifacts
+build/
+dist/
+*.egg-info/
+
+# Local AI agent files
+.gemini/
+.antigravity/
+.agents/
+
+# Original design references
+/design/
+
+# Temporary files and backups
+*.tmp
+*.temp
+*.bak
+*.zip
+*.7z
+*.rar
+
+# Browser testing artifacts
+playwright-report/
+test-results/
+browser_evidence/
+
+# Deployment tooling
+.vercel/
+.netlify/
+
+# Node.js (if generated locally)
+node_modules/
